@@ -1,0 +1,46 @@
+patient_full_name,patient_birthdate,svc_date,dx_code,proc_code,authorization_no,obs_value,obs_unit,chart_note,bed_no
+Grace Dubois,1967-04-03,2024-12-31T21:50:00+00:00,G43909,,,,,seen,B19
+Grace Dubois,1967-04-03,2024-12-31T21:50:00+00:00,,,,0.80,mg/dL,ok,B25
+Grace Dubois,1967-04-03,2025-04-30T21:50:00+00:00,,70553,AUTH-49883,,,follow up,B39
+Rosa Eriksen,1954-07-03,2025-01-18T18:25:00+00:00,I10,,,,,seen,B16
+Rosa Eriksen,1954-07-03,2025-01-18T18:25:00+00:00,,,,1.35,mg/dL,follow up,B27
+Liam Hoffman,1990-01-12,2025-02-08T22:06:00+00:00,J45.909,,,,,follow up,B30
+Liam Hoffman,1990-01-12,2025-02-08T22:06:00+00:00,,,,0.62,mg/dL,follow up,B29
+Olivia Petrov,1965-11-24,2024-08-24T20:11:00+00:00,G43.909,,,,,ok,B9
+Olivia Petrov,1965-11-24,2024-08-24T20:11:00+00:00,,,,5.27,mmol/L,stable,B24
+Olivia Petrov,1965-11-24,2025-01-30T20:11:00+00:00,,70553,AUTH-84589,,,seen,B28
+Brandon Ibrahim,1984-09-22,2025-09-18T18:55:00+00:00,E11.9,,,,,seen,B27
+Brandon Ibrahim,1984-09-22,2025-09-18T18:55:00+00:00,,,,79.89,mg/dL,stable,B25
+Quinn Banerjee,1990-11-05,2025-07-15T15:43:00+00:00,G35,,,,,stable,B16
+Quinn Banerjee,1990-11-05,2025-07-15T15:43:00+00:00,,,,2.36,mg/dL,follow up,B2
+Quinn Banerjee,1990-11-05,2025-08-28T15:43:00+00:00,,70553,AUTH-81740,,,follow up,B30
+Grace Nakamura,1961-07-03,2024-10-14T16:56:00+00:00,E11.9,,,,,stable,B38
+Grace Nakamura,1961-07-03,2024-10-14T16:56:00+00:00,,,,1.59,mg/dL,stable,B26
+Hector Banerjee,1983-06-03,2025-08-07T14:12:00+00:00,I10,,,,,stable,B9
+Hector Banerjee,1983-06-03,2025-08-07T14:12:00+00:00,,,,92.8,umol/L,ok,B34
+Jonas Dubois,1940-01-21,2025-01-28T17:06:00+00:00,I05.0,,,,,follow up,B13
+Jonas Dubois,1940-01-21,2025-01-28T17:06:00+00:00,,,,190.64,mg/dL,stable,B15
+Jonas Dubois,1940-01-21,2025-07-09T17:06:00+00:00,,93306,AUTH-70138,,,ok,B23
+Pedro Ibrahim,1941-03-10,2024-11-09T22:37:00+00:00,I05.0,,,,,ok,B38
+Pedro Ibrahim,1941-03-10,2024-11-09T22:37:00+00:00,,,,1.32,mg/dL,seen,B21
+Pedro Ibrahim,1941-03-10,2025-04-26T22:37:00+00:00,,93306,AUTH-57754,,,seen,B33
+Grace Moreau,1961-02-12,2024-11-01T17:09:00+00:00,I509,,,,,ok,B12
+Grace Moreau,1961-02-12,2024-11-01T17:09:00+00:00,,,,171.51,mg/dL,stable,B5
+Grace Moreau,1961-02-12,2025-02-24T17:09:00+00:00,,93306,AUTH-97175,,,ok,B5
+Keiko Ibrahim,1959-11-10,2025-08-29T17:08:00+00:00,M51.36,,,,,ok,B12
+Keiko Ibrahim,1959-11-10,2025-08-29T17:08:00+00:00,,,,1.42,mg/dL,ok,B20
+Keiko Ibrahim,1959-11-10,2025-10-30T17:08:00+00:00,,72148,AUTH-67032,,,follow up,B39
+Olivia Abbott,1982-01-09,2025-02-07T19:47:00+00:00,I50.9,,,,,ok,B33
+Olivia Abbott,1982-01-09,2025-02-07T19:47:00+00:00,,,,1.99,mg/dL,seen,B35
+Carmen Eriksen,1989-10-05,2024-09-10T14:26:00+00:00,J45.909,,,,,ok,B20
+Carmen Eriksen,1989-10-05,2024-09-10T14:26:00+00:00,,,,62.8,umol/L,stable,B14
+Imani Castillo,1973-12-03,2024-11-24T15:39:00+00:00,M54.50,,,,,follow up,B31
+Imani Castillo,1973-12-03,2024-11-24T15:39:00+00:00,,,,1.88,mg/dL,follow up,B11
+Grace Castillo,1954-12-07,2025-04-09T19:13:00+00:00,G35,,,,,stable,B6
+Grace Castillo,1954-12-07,2025-04-09T19:13:00+00:00,,,,137.31,mg/dL,ok,B31
+Grace Castillo,1954-12-07,2025-05-24T19:13:00+00:00,,70553,AUTH-86983,,,seen,B17
+Farid Castillo,1961-09-05,2025-09-10T22:56:00+00:00,I05.0,,,,,ok,B19
+Farid Castillo,1961-09-05,2025-09-10T22:56:00+00:00,,,,12.11,mmol/L,follow up,B22
+Farid Castillo,1961-09-05,2025-10-16T22:56:00+00:00,,93306,AUTH-24376,,,seen,B13
+Carmen Nakamura,1947-05-22,2025-02-12T18:25:00+00:00,G35,,,,,seen,B17
+Carmen Nakamura,1947-05-22,2025-02-12T18:25:00+00:00,,,,114.58,mg/dL,seen,B8

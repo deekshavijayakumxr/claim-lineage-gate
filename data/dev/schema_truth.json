@@ -1,0 +1,18 @@
+{
+  "ehr_a.csv": {
+    "patient_full_name": "patient_name",
+    "patient_birthdate": "dob",
+    "svc_date": "service_date",
+    "dx_code": "icd10",
+    "proc_code": "cpt",
+    "authorization_no": "prior_auth",
+    "obs_value": "lab_value",
+    "obs_unit": "lab_unit"
+  },
+  "ehr_b.csv": {
+    "member_name": "patient_name",
+    "member_birth_date": "dob",
+    "date_svc": "service_date",
+    "billed_cpt": "cpt"
+  }
+}

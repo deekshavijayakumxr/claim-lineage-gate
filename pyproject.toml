@@ -1,0 +1,26 @@
+[project]
+name = "claim-lineage-gate"
+version = "0.1.0"
+description = "Deterministic pre-submission claim denial gate with row-level audit lineage"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "python-dateutil>=2.9",
+    "rapidfuzz>=3.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0", "mypy>=1.10", "types-python-dateutil"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+
+
