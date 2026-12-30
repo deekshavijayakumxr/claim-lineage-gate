@@ -1,5 +1,7 @@
 # claim-lineage-gate
 
+![CI](https://github.com/deekshavijayakumxr/claim-lineage-gate/actions/workflows/ci.yml/badge.svg)
+
 Checks medical claims for two common denial reasons before submission, and shows which CSV row each decision came from. It runs offline on two EHR exports whose column names and formats disagree.
 
 This is a small project on synthetic data. The CPT and ICD-10 rules are illustrative, not payer policy.
@@ -32,31 +34,46 @@ A decision looks like this:
 Claim[EHR_B:row_19].cpt("93306") -> requires_indication -> Needs review in Condition[EHR_A:row_47].icd10("MS")
 ```
 
-## Results
+Every value traces back to a source cell. One provenance entry:
 
-Match thresholds were set on `data/dev/` and then frozen. On the 42 claims in `data/heldout/`:
-
-```text
-                 pred_flag  pred_clear
-actual_denial    TP=10      FN=0
-actual_clean     FP=3       TN=29
-
-precision=0.769 recall=1.000 f1=0.870
+```json
+{
+  "source_ehr": "EHR_A",
+  "source_file": "ehr_a.csv",
+  "row_number": 19,
+  "raw_field": "PreCertRef",
+  "raw_value": "AUTH-92260",
+  "method": "stat_schema_infer",
+  "confidence_score": 0.6842
+}
 ```
 
-The data generator and the matcher were written together, so this is not a blind test.
+## Results
 
-## Where it goes wrong
+Thresholds were set on `data/dev/`, then frozen. On 42 claims in `data/heldout/`:
 
-- `MS` could mean mitral stenosis or multiple sclerosis, so those claims are held for review (2 false positives).
-- A prior authorization stamped the day after service is treated as missing (1 false positive).
-- A transposed birth year breaks patient linking. The score above does not show this.
-- Two people with the same name and birth year but different birthdays can be linked as one.
+| | Flagged | Cleared |
+|---|---|---|
+| **Actual denial** | 10 (TP) | 0 (FN) |
+| **Actual clean** | 3 (FP) | 29 (TN) |
+
+Precision 0.769, recall 1.000, F1 0.870. Patient linking: 40 of 42 claims.
+The data generator and matcher were written together, so this is not a blind test.
+
+## Failure modes and next fixes
+
+- **Bare `MS`** is held for review. Next fix: request a coded ICD-10 from the source system.
+- **Late-posted prior auth** reads as missing. Next fix: compare the approval time, not the posting time.
+- **Transposed birth year** breaks linking. Next fix: a second pass on name, birth month and day, sent to review.
+
+## Limits
+
 - `mmol/L` is assumed to be glucose and `umol/L` creatinine.
-- Some columns clear the match threshold only narrowly, so a new export layout may come back unresolved.
+- Same name and birth year with different birthdays can be linked as one patient.
+- New export layouts may come back unresolved.
 
-## Status
+## Tests
 
-Tested on Windows with Python 3.12: `mypy --strict` is clean and 10 of 11 tests pass. The failing test is the 1-second runtime target; the command took 1.6 to 2.0 s through `uv run`.
+`mypy --strict` and 12 tests run in CI. The 1-second test times the pipeline only, not Python startup or imports. The full command took 1.6 to 2.0 s on a Windows laptop.
 
 TF-IDF similarity is implemented in `src/schema_infer.py`, which avoids the load time of `scikit-learn`.
