@@ -21,6 +21,7 @@ class EvalResult(Frozen):
     fp: int
     fn: int
     tn: int
+    linked: int
     precision: float
     recall: float
     f1: float
@@ -48,8 +49,11 @@ def evaluate(data_dir: Path = Path(__file__).resolve().parent.parent / "data" / 
     tp, fp, fn, tn = (counts[k] for k in ("TP", "FP", "FN", "TN"))
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
+    linked = len({x.claim_row for x in report.identity_links
+                  if x.source_ehr == "EHR_A" and x.status == "auto_linked"} & set(labels))
     return EvalResult(
         claims=len(labels), tp=tp, fp=fp, fn=fn, tn=tn, precision=precision, recall=recall,
+        linked=linked,
         f1=2 * precision * recall / (precision + recall) if precision + recall else 0.0,
         accept_score=ACCEPT_SCORE, runner_up_margin=RUNNER_UP_MARGIN,
         gate_status=report.gate_status,
@@ -70,6 +74,7 @@ def format_result(r: EvalResult) -> str:
         f"actual_clean     FP={r.fp:<8}TN={r.tn}",
         "",
         f"precision={r.precision:.3f} recall={r.recall:.3f} f1={r.f1:.3f}",
+        f"Patient linking: {r.linked}/{r.claims} claims linked to EHR_A",
         "",
         f"Failures ({len(r.failures)}):",
     ]
